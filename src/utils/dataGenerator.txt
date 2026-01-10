@@ -1,0 +1,43 @@
+// src/utils/dataGenerator.ts
+import { ReservoirNode } from "../types/reservoir";
+
+/**
+ * Generates an array of synthetic reservoir readings.
+ */
+export const generateSensorData = (count: number): ReservoirNode[] => {
+  const data: ReservoirNode[] = [];
+  for (let i = 0; i < count; i++) {
+    data.push({
+      id: crypto.randomUUID(),
+      timestamp: Date.now() - i * 1000,
+      pressure: 2500 + Math.random() * 500,
+      temperature: 80 + Math.random() * 40,
+      flowRate: Math.random() * 100,
+      depth: 1000 + i * 0.5,
+    });
+  }
+  return data;
+};
+
+/**
+ * Simulates a heavy physical calculation (e.g., Pressure Transient Analysis).
+ * This is intentionally slow to demonstrate optimization benefits.
+ */
+export const performHeavyCalculation = (data: ReservoirNode[]): number => {
+  console.log("--- STARTING HEAVY CALCULATION ---");
+  const start = performance.now();
+
+  let result = 0;
+  // We simulate a heavy load by iterating multiple times
+  for (let i = 0; i < 1000; i++) {
+    result = data.reduce((acc, node) => {
+      return (
+        acc + Math.sqrt(Math.sin(node.pressure) * Math.cos(node.temperature))
+      );
+    }, 0);
+  }
+
+  const end = performance.now();
+  console.log(`--- CALCULATION FINISHED: ${(end - start).toFixed(2)}ms ---`);
+  return result;
+};
